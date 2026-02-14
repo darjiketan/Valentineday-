@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine’s Day – Komal ❤️ Ketan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Outfit&display=swap');
+
+body{
+ margin:0;
+ font-family:'Outfit',sans-serif;
+ background:radial-gradient(circle at top,#ffe6f0,#ff5c8a);
+ height:100vh;
+ overflow:hidden;
+ color:#6b002d;
+}
+
+.center{
+ position:fixed;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+}
+
+.hidden{display:none;}
+.love{font-family:'Pacifico',cursive;}
+
+button{
+ margin-top:26px;
+ padding:16px 40px;
+ border:none;
+ border-radius:50px;
+ background:linear-gradient(135deg,#ff3366,#ff7aa2);
+ color:white;
+ font-size:18px;
+ cursor:pointer;
+ box-shadow:0 12px 28px rgba(0,0,0,0.25);
+}
+
+.heart{font-size:110px;animation:beat 1.4s infinite;}
+@keyframes beat{50%{transform:scale(1.25);}}
+
+.names{font-family:'Pacifico',cursive;font-size:42px;}
+
+.float{
+ position:fixed;
+ top:-20px;
+ animation:fall linear infinite;
+ pointer-events:none;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+.letter{
+ background:#fff;
+ padding:24px;
+ border-radius:20px;
+ max-width:330px;
+ box-shadow:0 18px 40px rgba(0,0,0,0.3);
+}
+
+.photo{
+ width:240px;
+ border-radius:22px;
+ box-shadow:0 18px 40px rgba(0,0,0,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" preload="auto"></audio>
+
+<!-- SLIDE 1 -->
+<div id="s1" class="center">
+ <div class="heart">❤️</div>
+ <h1 class="love">Valentine’s Day</h1>
+ <p>Ek kahani jo sirf hum dono ki hai 💞</p>
+ <button onclick="start()">Unlock My Heart 🔐</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div id="s2" class="center hidden">
+ <div class="names">Komal ❤️ Ketan</div>
+ <p id="msg" style="min-height:120px;"></p>
+ <button onclick="next()">See more 💖</button>
+</div>
+
+<!-- LETTER -->
+<div id="final" class="center hidden">
+    <div class="letter">
+        <h2 class="love">My Valentine 💌</h2>
+        <p style="font-size:18px;">
+            Tum sirf meri Valentine nahi ho,<br>
+            tum meri aadat, meri sukoon,<br>
+            aur meri poori zindagi ho ❤️<br><br>
+            Aaj nahi, har din tumse pyaar karta rahunga 💞
+        </p>
+        <p class="love">Happy Valentine’s Day 🌹</p>
+        <button onclick="show('photo')"> Next Final Surprise 💖</button>
+    </div>
+</div>
+
+<!-- PHOTO -->
+<div id="photo" class="center hidden">
+    <img src="couple.png" class="photo">
+    <h2 class="love">Forever Us ❤️</h2>
+    <p>Tum aur main — hamesha 💞</p>
+   <p>Happy Valentine’s Day 🌹 My❤️ </p>  
+</div>
+
+<script>
+/* 🎵 SLIDE BASED SONGS */
+const songs=[
+ "romantic.mp3",
+ "romantic2.mp3",
+ "romantic4.mp3"
+];
+
+const music=document.getElementById("music");
+
+function play(index){
+ music.src=songs[index];
+ music.play().catch(()=>{});
+}
+
+/* 💖 STORY */
+const messages=[
+ "Shayad pyaar ek din ka nahi hota…",
+ "Shayad pyaar sirf kehne ka naam nahi hota…",
+ "Pyaar woh hota hai jo har din tumhe chunte rehne ka wada ho ❤️",
+ "Aur main har din tumhe chunta hoon, Komal 💞"
+];
+
+let m=0,c=0;
+
+function show(id){
+ document.querySelectorAll(".center").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+
+ if(id==="s2") play(0);
+ if(id==="final") play(1);
+ if(id==="photo") play(2);
+}
+
+function start(){
+ show("s2");
+ typeMsg();
+ floating();
+}
+
+function typeMsg(){
+ if(c<messages[m].length){
+  msg.innerHTML+=messages[m][c++];
+  setTimeout(typeMsg,45);
+ }
+}
+
+function next(){
+ m++;
+ if(m<messages.length){
+  msg.innerHTML="";
+  c=0;
+  typeMsg();
+ }else{
+  show("final");
+ }
+}
+
+function floating(){
+ setInterval(()=>{
+  let el=document.createElement("div");
+  el.className="float";
+  el.innerHTML=Math.random()>0.5?"❤️":"🌹";
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=20+Math.random()*20+"px";
+  el.style.animationDuration=4+Math.random()*4+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),9000);
+ },300);
+}
+</script>
+
+</body>
+</html>
